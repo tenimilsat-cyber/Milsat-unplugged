@@ -513,6 +513,8 @@ function render(){
 }
 
 /* ---------- Landing ---------- */
+const HQ = { city: "ABUJA", lat: 9.0579, lng: 7.4951 };
+
 function renderLanding(){
   S.screenKey = "";
   const prefill = (params.get("room") || "").toUpperCase();
@@ -524,7 +526,7 @@ function renderLanding(){
       <div class="eyebrow">The year-end team hangout &middot; 2026</div>
       <h1 style="margin-top:16px">Milsat<br><span class="accent">Unplugged.</span></h1>
       <p class="lead">Six quick activities, real winners and a wall of thank-yous. Everyone plays from their own phone. No downloads, no email, no password.</p>
-      <div class="coords"><span>LAT <b>6.5244&deg; N</b></span><span>LNG <b>3.3792&deg; E</b></span><span>HQ <b>LAGOS</b></span></div>
+      <div class="coords"><span>LAT <b>${HQ.lat}&deg; N</b></span><span>LNG <b>${HQ.lng}&deg; E</b></span><span>HQ <b>${HQ.city}</b></span></div>
     </div>
     <div class="card mapcard glow">${heroMap()}</div>
   </section>
@@ -556,7 +558,7 @@ function renderLanding(){
 }
 
 function heroMap(){
-  const pins = [[120,150,"Ada"],[300,110,"Tunde"],[380,260,"You"],[200,330,"Musa"],[320,400,"Zainab"],[110,410,"Chioma"]];
+  const pins = [[120,150,"Taslim"],[300,110,"Teni"],[380,260,"Ore"],[200,330,"Aneehat"],[320,400,"You"],[110,410,"Sam"]];
   let contours = "";
   for (let k = 1; k <= 9; k++) {
     let d = ""; const r = k * 26;
@@ -569,7 +571,10 @@ function heroMap(){
   let grid = "";
   for (let i = 0; i <= 500; i += 50) grid += `<path d="M${i} 0V500M0 ${i}H500" stroke="rgba(255,255,255,.04)"/>`;
   let ticks = "";
-  for (let i = 25; i < 500; i += 50) ticks += `<text x="${i}" y="14" fill="rgba(255,255,255,.25)" font-size="8" font-family="JetBrains Mono,monospace" text-anchor="middle">${(3.2 + i / 2500).toFixed(2)}</text><text x="8" y="${i + 3}" fill="rgba(255,255,255,.25)" font-size="8" font-family="JetBrains Mono,monospace">${(6.7 - i / 2500).toFixed(2)}</text>`;
+  for (let i = 25; i < 500; i += 50) {
+    const offset = (i - 250) / 2500;
+    ticks += `<text x="${i}" y="14" fill="rgba(255,255,255,.25)" font-size="8" font-family="JetBrains Mono,monospace" text-anchor="middle">${(HQ.lng + offset).toFixed(2)}</text><text x="8" y="${i + 3}" fill="rgba(255,255,255,.25)" font-size="8" font-family="JetBrains Mono,monospace">${(HQ.lat - offset).toFixed(2)}</text>`;
+  }
   const route = pins.map((p, i) => (i ? "L" : "M") + p[0] + " " + p[1]).join("");
   const pinSvg = pins.map((p, i) => `
     <g transform="translate(${p[0]} ${p[1]})">
@@ -578,7 +583,7 @@ function heroMap(){
       <rect x="10" y="-22" rx="6" width="${p[2].length * 7 + 14}" height="18" fill="rgba(10,13,19,.9)" stroke="rgba(255,255,255,.14)"/>
       <text x="17" y="-9.5" fill="#fff" font-size="10" font-weight="700" font-family="Raleway,sans-serif">${p[2]}</text>
     </g>`).join("");
-  return `<svg viewBox="0 0 500 500" role="img" aria-label="Map of teammates joining">
+  return `<svg viewBox="0 0 500 500" role="img" aria-label="Map of teammates joining: ${pins.map(pin => pin[2]).join(", ")}">
     <rect width="500" height="500" fill="#06080d"/>${grid}${contours}${ticks}
     <path d="${route}" fill="none" stroke="#2b7fff" stroke-width="1.6" stroke-dasharray="4 6" opacity=".8"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="4s" repeatCount="indefinite"/></path>
     ${pinSvg}
