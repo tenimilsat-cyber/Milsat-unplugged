@@ -1,0 +1,17 @@
+{
+  "name": "milsat-unplugged",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Milsat Unplugged: year-end team games played from your phone.",
+  "scripts": {
+    "dev": "netlify dev",
+    "deploy": "netlify deploy --prod"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.14"
+  },
+  "devDependencies": {
+    "netlify-cli": "^27.31.0"
+  }
+}
